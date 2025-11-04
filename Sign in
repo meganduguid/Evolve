@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workplace Sign-In</title>
+<style>
+  body { font-family: Arial; max-width: 400px; margin: 20px auto; }
+  label { display: block; margin-top: 10px; }
+  input, textarea { width: 100%; padding: 8px; }
+  button { margin-top: 15px; padding: 10px; width: 100%; }
+</style>
+</head>
+<body>
+  <h2>Workplace Sign-In</h2>
+  <form id="signinForm">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+    
+    <label>Reason for Visit:</label>
+    <input type="text" name="reason" required>
+    
+    <label>Time In:</label>
+    <input type="time" name="timeIn" required>
+
+    <label>Signature:</label>
+    <canvas id="signature" width="300" height="100" style="border:1px solid #ccc;"></canvas>
+    
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('signinForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Sign-in recorded! (This could be sent to a server or Google Sheet.)');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
